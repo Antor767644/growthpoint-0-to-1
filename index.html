@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>অনলাইন বিজনেস জার্নি 0 to 1 — GrowthPoint BD</title>
+<meta name="description" content="একদম শূন্য থেকে আপনার প্রথম সেলস বা প্রথম লিড আসা পর্যন্ত পুরো পথের পরিষ্কার গাইড — ২৮টি ধাপে, ছয় অংশে। GrowthPoint BD-এর ফ্রি গাইড।">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#E30613; --red-dark:#D90429; --red-deep:#A8000F;
+  --ink:#1a1a1a; --muted:#5b5b5b; --line:#ececec; --bg:#fafafa;
+  --green:#0e7a3d; --green-bg:#e9f7ee; --warn-bg:#fff4e5; --warn-border:#f5c069;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans Bengali','Inter',sans-serif;background:var(--bg);color:var(--ink);line-height:1.75}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+a{color:var(--red);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* Header */
+header{background:#fff;border-bottom:3px solid var(--red);padding:18px 0}
+.header-inner{display:flex;align-items:center;gap:16px}
+.logo{height:64px;width:auto;flex-shrink:0}
+.brand-name{font-weight:800;font-size:22px;letter-spacing:.2px}
+.brand-tag{font-size:13px;color:var(--muted);margin-top:2px}
+.brand-tag b{color:var(--red)}
+
+/* Hero */
+.hero{background:#fff;padding:44px 0 34px;text-align:center;border-bottom:1px solid var(--line)}
+.hero h1{font-size:clamp(28px,5vw,42px);font-weight:800;line-height:1.35}
+.hero h1 span{color:var(--red)}
+.hero .subtitle{margin-top:12px;font-size:17px;color:var(--muted);max-width:640px;margin-left:auto;margin-right:auto}
+.hero .for-whom{margin:22px auto 0;max-width:640px;background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:10px;padding:16px 18px;text-align:left;font-size:15px}
+.hero .for-whom b{color:var(--red)}
+
+/* Misconception */
+.myth{margin:26px 0}
+.myth h2{font-size:20px;font-weight:800;margin-bottom:14px}
+.myth-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.myth-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px}
+.myth-card.bad{border-top:4px solid #c0392b}
+.myth-card.good{border-top:4px solid var(--green)}
+.myth-card h3{font-size:16px;margin-bottom:8px}
+.myth-card p{font-size:14.5px;color:var(--muted)}
+.analogy{margin-top:14px;background:#fff;border:1px dashed var(--red);border-radius:12px;padding:16px 18px;font-size:15px}
+.goal-line{margin-top:14px;text-align:center;font-weight:700;font-size:16px}
+.goal-line span{color:var(--red)}
+
+/* Journey map */
+.journey{margin:8px 0 26px}
+.journey h2{font-size:20px;font-weight:800;margin-bottom:14px;text-align:center}
+.journey-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.journey-card{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center;color:var(--ink)}
+.journey-card:hover{border-color:var(--red);text-decoration:none;transform:translateY(-2px);transition:.15s}
+.journey-card .num{font-family:'Inter',sans-serif;font-weight:800;color:var(--red);font-size:13px;letter-spacing:1px}
+.journey-card .pt{font-weight:700;font-size:15px;margin-top:4px;line-height:1.5}
+.journey-card .cnt{font-size:12.5px;color:var(--muted);margin-top:4px}
+
+/* Goal selector */
+.goal-box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin:0 0 20px;text-align:center}
+.goal-box h2{font-size:18px;font-weight:800}
+.goal-box p{font-size:14px;color:var(--muted);margin:6px 0 16px}
+.goal-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.goal-btn{border:2px solid var(--line);background:#fff;border-radius:999px;padding:10px 22px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;color:var(--ink)}
+.goal-btn:hover{border-color:var(--red)}
+.goal-btn.active{background:var(--red);border-color:var(--red);color:#fff}
+
+/* Sticky progress */
+.progress-sticky{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line);padding:12px 0;box-shadow:0 2px 12px rgba(0,0,0,.05)}
+.progress-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.progress-text{font-weight:800;font-size:16px;white-space:nowrap}
+.progress-text span{color:var(--red)}
+.progress-bar{flex:1;min-width:140px;height:12px;background:#eee;border-radius:999px;overflow:hidden}
+.progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--red),#ff5a5a);border-radius:999px;transition:width .4s ease}
+.progress-msg{font-size:14px;color:var(--muted);width:100%}
+.progress-note{font-size:12.5px;color:var(--muted);width:100%;margin-top:2px}
+.progress-actions{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 16px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.btn:hover{border-color:var(--red);color:var(--red)}
+.btn.primary{background:var(--red);border-color:var(--red);color:#fff}
+.btn.primary:hover{background:var(--red-deep);color:#fff}
+
+/* Identity */
+.identity-box{background:#fff;border:1px solid var(--line);border-left:4px solid var(--red);border-radius:14px;padding:20px;margin:0 0 20px}
+.identity-box h2{font-size:18px;font-weight:800}
+.identity-box p{font-size:14px;color:var(--muted);margin:6px 0 14px}
+.identity-form{display:flex;gap:10px;flex-wrap:wrap}
+.identity-form input{flex:1;min-width:180px;border:2px solid var(--line);border-radius:10px;padding:11px 14px;font-family:inherit;font-size:15px}
+.identity-form input:focus{outline:none;border-color:var(--red)}
+.identity-saved{display:none;align-items:center;gap:12px;flex-wrap:wrap;font-size:15px;font-weight:600}
+.identity-saved .who{color:var(--green)}
+.identity-hint{margin-top:12px;font-size:13.5px;color:#8a6100;background:#fff8e6;border:1px dashed #e8c26a;border-radius:8px;padding:10px 12px}
+.identity-box.attention{border-color:var(--red);box-shadow:0 0 0 3px rgba(227,6,19,.18)}
+.identity-note{margin-top:10px;font-size:12.5px;color:var(--muted)}
+.sync-status{font-size:13px;color:var(--muted);width:100%}
+.sync-status.ok{color:var(--green);font-weight:700}
+.sync-status.err{color:#c0392b;font-weight:700}
+.check-label input:disabled{cursor:not-allowed;background:#f1f1f1}
+
+/* Parts & steps */
+.part{margin:34px 0 8px}
+.part-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:3px solid var(--red);padding-bottom:10px;margin-bottom:18px}
+.part-head h2{font-size:22px;font-weight:800}
+.part-head .part-sub{font-size:14px;color:var(--muted)}
+.part-count{margin-left:auto;font-weight:700;font-size:14px;color:var(--red);white-space:nowrap}
+.part-bar{height:8px;background:#eee;border-radius:999px;overflow:hidden;margin-bottom:6px}
+.part-fill{height:100%;width:0%;background:var(--red);border-radius:999px;transition:width .4s ease}
+
+.step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px;transition:border-color .2s, box-shadow .2s}
+.step.done{border-color:#bfe6c9;background:var(--green-bg)}
+.step-head{display:flex;gap:14px;align-items:flex-start}
+.step-num{flex-shrink:0;width:46px;height:46px;border-radius:50%;background:var(--red);color:#fff;font-family:'Inter',sans-serif;font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center}
+.step.done .step-num{background:var(--green)}
+.step-titles{flex:1;min-width:0}
+.step-titles h3{font-size:19px;font-weight:800;line-height:1.45}
+.step-titles .en{font-family:'Inter',sans-serif;font-size:13.5px;color:var(--muted);font-weight:600}
+.tag{display:inline-block;margin-top:8px;font-size:12.5px;font-weight:700;padding:3px 12px;border-radius:999px;background:#fde8e9;color:var(--red)}
+.tag.sales-only{background:#f1f1f1;color:#555}
+.step-body{margin-top:14px;font-size:15px}
+.step-body .sec{margin-top:10px}
+.step-body .sec b{color:var(--ink)}
+.step-body .sec .lbl{font-weight:800;color:var(--red);margin-right:4px}
+.warn{margin-top:14px;background:var(--warn-bg);border:1px solid var(--warn-border);border-left:4px solid #e8a020;border-radius:8px;padding:12px 14px;font-size:14.5px}
+.check-row{margin-top:16px;border-top:1px dashed var(--line);padding-top:14px}
+.check-label{display:flex;align-items:center;gap:12px;cursor:pointer;font-weight:700;font-size:16px;user-select:none}
+.check-label input{appearance:none;width:26px;height:26px;border:2px solid #bbb;border-radius:7px;cursor:pointer;flex-shrink:0;display:grid;place-content:center;background:#fff;transition:.15s}
+.check-label input:checked{background:var(--green);border-color:var(--green)}
+.check-label input:checked::after{content:"✓";color:#fff;font-size:17px;font-weight:800;line-height:1}
+.check-label input:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.step.done .check-label{color:var(--green)}
+
+/* Completion banner */
+.complete-banner{display:none;background:linear-gradient(135deg,var(--red),#ff5a5a);color:#fff;border-radius:14px;padding:26px;text-align:center;margin:26px 0}
+.complete-banner.show{display:block}
+.complete-banner h2{font-size:24px;font-weight:800}
+.complete-banner p{margin-top:8px;font-size:15px;opacity:.95}
+
+/* Footer */
+footer{background:#111;color:#ddd;margin-top:44px;padding:36px 0 28px}
+footer .f-logo{height:56px;width:auto;margin-bottom:14px}
+footer h3{color:#fff;font-size:20px;font-weight:800}
+footer p{font-size:14.5px;margin-top:6px;color:#bbb}
+footer a{color:#ff8a8a}
+footer .free-note{margin-top:18px;border-top:1px solid #333;padding-top:16px;font-size:13px;color:#999}
+
+@media (max-width:640px){
+  .myth-grid{grid-template-columns:1fr}
+  .journey-grid{grid-template-columns:1fr 1fr}
+  .logo{height:52px}
+  .brand-name{font-size:18px}
+  .step-head{flex-wrap:wrap}
+  .progress-text{font-size:15px}
+}
+@media (max-width:420px){
+  .journey-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap header-inner">
+    <img src="data:image/png;base64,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" alt="GrowthPoint BD" class="logo">
+    <div>
+      <div class="brand-name">GrowthPoint BD</div>
+      <div class="brand-tag">Your Digital <b>Growth</b> Partner — Grow Smart. Grow Strong.</div>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>অনলাইন বিজনেস জার্নি <span>0 to 1</span></h1>
+    <p class="subtitle">একদম শূন্য থেকে আপনার প্রথম সেলস বা প্রথম লিড আসা পর্যন্ত পুরো পথের পরিষ্কার গাইড — ২৮টি ধাপে, ছয় অংশে।</p>
+    <div class="for-whom"><b>কার জন্য এই গাইড:</b> যারা অনলাইন ব্যবসা সম্পর্কে কিছুই জানেন না বা অল্প জানেন, এই গাইড তাদের জন্য। লক্ষ্য একটাই: 0 থেকে 1, অর্থাৎ আপনার প্রথম সেলস বা প্রথম লিড।</div>
+  </div>
+</section>
+
+<div class="wrap">
+
+  <section class="myth">
+    <h2>প্রথম ভুল ধারণা ভাঙুন</h2>
+    <div class="myth-grid">
+      <div class="myth-card bad">
+        <h3>⚡ বুস্ট করে ফেলা</h3>
+        <p>শুধু লাইক-কমেন্ট বাড়ে, ডাটা জমে না, রিটার্গেটিং নেই, ফলাফল সাময়িক।</p>
+      </div>
+      <div class="myth-card good">
+        <h3>🎯 সিস্টেম দিয়ে ক্যাম্পেইন</h3>
+        <p>লক্ষ্য পরিষ্কার — সেলস বা লিড, পিক্সেল ও ট্র্যাকিংয়ে ডাটা জমে, পুরনো ভিজিটর ও কাস্টমারকে আবার পাওয়া যায়।</p>
+      </div>
+    </div>
+    <div class="analogy"><b>সহজ উপমা:</b> বুস্ট হলো রাস্তায় লিফলেট ছোড়া। এই বইয়ের পথ হলো ঠিকানাসহ দোকান, কাস্টমারের তালিকা আর ফলো-আপ নিয়ে ব্যবসা চালানো।</div>
+    <p class="goal-line">চূড়ান্ত লক্ষ্য: <span>সব অ্যাসেটের মালিক আপনি, এবং একটা চলমান সিস্টেম।</span> কাজ অন্যকে দেওয়া যায়, কিন্তু ব্যবসার অ্যাসেটের মালিকানা সবসময় আপনার হাতেই থাকতে হবে।</p>
+  </section>
+
+  <section class="journey">
+    <h2>আপনার যাত্রার মানচিত্র — ছয় অংশ</h2>
+    <div class="journey-grid" id="journeyGrid"></div>
+  </section>
+
+  <section class="goal-box">
+    <h2>আপনার লক্ষ্য কী?</h2>
+    <p>লক্ষ্য বেছে নিন — সেই অনুযায়ী আপনার চেকলিস্ট সাজবে।</p>
+    <div class="goal-btns">
+      <button class="goal-btn" data-goal="sales">সেলস চাই</button>
+      <button class="goal-btn" data-goal="lead">লিড চাই</button>
+      <button class="goal-btn" data-goal="both">দুটোই</button>
+    </div>
+  </section>
+
+  <section class="identity-box" id="identityBox">
+    <h2>আপনার ব্যবসার পরিচয় দিন</h2>
+    <p>ব্যবসার নাম ও মোবাইল নম্বর দিলে আপনার অগ্রগতি GrowthPoint BD-এর কাছে সংরক্ষিত হবে।</p>
+    <div class="identity-form" id="identityForm">
+      <input type="text" id="nameInput" placeholder="ব্যবসার নাম" autocomplete="organization">
+      <input type="tel" id="phoneInput" placeholder="মোবাইল নম্বর (যেমন 01XXXXXXXXX)" autocomplete="tel">
+      <button class="btn primary" id="saveIdentityBtn" type="button">সংরক্ষণ করুন</button>
+    </div>
+    <div class="identity-saved" id="identitySaved">
+      <span class="who" id="identityWho"></span>
+      <button class="btn" id="editIdentityBtn" type="button">পরিবর্তন করুন</button>
+    </div>
+    <div class="identity-hint" id="identityHint">প্রথমে আপনার ব্যবসার নাম ও মোবাইল নম্বর দিন — তাহলেই ধাপগুলোতে টিক দিতে পারবেন।</div>
+    <p class="identity-note">আপনার ব্যবসার নাম, নম্বর ও অগ্রগতি শুধু GrowthPoint BD দেখতে পারবে।</p>
+  </section>
+
+</div><!-- /wrap before sticky -->
+
+<div class="progress-sticky">
+  <div class="wrap">
+    <div class="progress-row">
+      <div class="progress-text" id="progressText">০ / ২৮ সম্পন্ন</div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-msg" id="progressMsg">শুরু করুন — প্রথম ধাপে টিক দিন।</div>
+      <div class="progress-note">আপনার টিক আপনার ব্রাউজারে সংরক্ষিত থাকে, আর আপনার অগ্রগতি GrowthPoint BD-এর কাছে পাঠানো হয়।</div>
+      <div class="sync-status" id="syncStatus"></div>
+      <div class="progress-actions">
+        <button class="btn primary" id="copyBtn">অগ্রগতি কপি করুন</button>
+        <button class="btn" id="resetBtn">অগ্রগতি রিসেট করুন</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div id="parts"></div>
+
+  <div class="complete-banner" id="completeBanner">
+    <h2>অভিনন্দন — আপনি 0 থেকে 1-এ পৌঁছে গেছেন!</h2>
+    <p>সব ধাপ সম্পন্ন। এখন আপনার আছে নিজের মালিকানায় একটা চলমান সিস্টেম — এটাই আসল শুরু।</p>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <img src="" alt="GrowthPoint BD" class="f-logo">
+    <h3>GrowthPoint BD</h3>
+    <p>Your Digital Growth Partner — Grow Smart. Grow Strong.</p>
+    <p>ইমেইল: <a href="mailto:contact@growthpointbd.com">contact@growthpointbd.com</a><br>
+    ফোন: <a href="tel:+8801895285495">+880 1895-285495</a><br>
+    ওয়েবসাইট: <a href="https://growthpointbd.com" target="_blank" rel="noopener">growthpointbd.com</a></p>
+    <p class="free-note">এটি GrowthPoint BD-এর একটি ফ্রি গাইড — অনলাইন বিজনেস জার্নি 0 to 1। কাজ অন্যকে দেওয়া যায়, কিন্তু ব্যবসার অ্যাসেটের মালিকানা সবসময় আপনার হাতেই থাকতে হবে।</p>
+  </div>
+</footer>
+
+<script>
+const PARTS = [
+  {title:"ভিত্তি ও মালিকানা", en:"Foundation & Ownership", steps:[1,2,3,4]},
+  {title:"বিজ্ঞাপনের ইঞ্জিন", en:"Advertising Engine", steps:[5,6,7]},
+  {title:"ট্র্যাকিং ও অনলাইন ঠিকানা", en:"Tracking & Online Address", steps:[8,9,10]},
+  {title:"বিক্রির বার্তা ও কৌশল", en:"Sales Message & Strategy", steps:[11,12,13,14,15,16]},
+  {title:"প্রথম অর্ডার, প্রথম লিড ও অপারেশন", en:"First Order, First Lead & Operation", steps:[17,18,19,20,21,22,23]},
+  {title:"হিসাব, ডাটা ও সুরক্ষা", en:"Accounting, Data & Security", steps:[24,25,26,27,28]}
+];
+
+const STEPS = [
+{n:1, en:"Business Ownership", bn:"বিজনেস ওনারশিপ", tag:"both",
+ what:"ব্যবসার সব ডিজিটাল অ্যাসেট (পেজ, অ্যাড অ্যাকাউন্ট, পিক্সেল, ডোমেইন, ওয়েবসাইট, পেমেন্ট, কাস্টমার ডাটা) আপনার নিয়ন্ত্রণে থাকা।",
+ why:"মালিকানা না থাকলে এজেন্সি বা ফ্রিল্যান্সার চলে গেলে সব হারাতে পারেন।",
+ do:"সব অ্যাকাউন্ট নিজের ইমেইল ও নিজের নামে খুলুন। অন্যকে দিন শুধু কাজের জন্য অ্যাক্সেস।",
+ warn:"ফুল অ্যাডমিন বা মালিকানা কাউকে দেবেন না।"},
+{n:2, en:"Meta Business Portfolio", bn:"মেটা বিজনেস পোর্টফোলিও", tag:"both",
+ what:"ফেসবুক-ইনস্টাগ্রামের সব বিজনেস অ্যাসেট (পেজ, অ্যাড অ্যাকাউন্ট, পিক্সেল) এক জায়গায় রাখার মূল কেন্দ্র।",
+ why:"সব অ্যাসেট এক জায়গায় নিরাপদে থাকে, এবং অ্যাক্সেস দেওয়া-নেওয়া সহজ হয়।",
+ do:"নিজের ইমেইলে পোর্টফোলিও বানান, তারপর সব অ্যাসেট এর ভেতরে যুক্ত করুন।",
+ warn:"অন্যের পোর্টফোলিওতে আপনার অ্যাসেট রাখলে মালিকানা চলে যায়।"},
+{n:3, en:"Facebook Page", bn:"ফেসবুক পেজ", tag:"both",
+ what:"আপনার ব্যবসার অফিসিয়াল অনলাইন পরিচয়।",
+ why:"এখান থেকেই কাস্টমার আপনাকে চেনে, মেসেজ করে, বিজ্ঞাপন দেখে।",
+ do:"বিজনেস পোর্টফোলিওর ভেতরে পেজ খুলুন, নাম-ছবি-তথ্য ঠিক রাখুন, আর অন্তত একটি ব্যাকআপ পেজ রাখুন।",
+ warn:"একটি পেজ রেস্ট্রিকশন বা হ্যাকের শিকার হলে ব্যাকআপ না থাকলে ব্যবসা থমকে যায়।"},
+{n:4, en:"Instagram Business Account", bn:"ইনস্টাগ্রাম বিজনেস অ্যাকাউন্ট", tag:"both",
+ what:"ব্র্যান্ড, প্রোডাক্ট ও কনটেন্টের জন্য প্রফেশনাল অ্যাকাউন্ট।",
+ why:"ফেসবুক ও ইনস্টাগ্রামে একসাথে বিজ্ঞাপন চালানো যায়, ব্র্যান্ডের বিশ্বাসযোগ্যতা বাড়ে।",
+ do:"বিজনেস অ্যাকাউন্টে রূপান্তর করে বিজনেস পোর্টফোলিওতে যুক্ত করুন।",
+ warn:"ব্যক্তিগত অ্যাকাউন্ট দিয়ে ব্যবসা চালাবেন না।"},
+{n:5, en:"Ad Account", bn:"অ্যাড অ্যাকাউন্ট", tag:"both",
+ what:"ফেসবুক-ইনস্টাগ্রামে পেইড বিজ্ঞাপন চালানোর অ্যাকাউন্ট।",
+ why:"বিজ্ঞাপনের ইতিহাস, বিলিং ও ক্যাম্পেইন ডাটা এখানে জমে, এটাই আপনার ডিজিটাল সম্পদ।",
+ do:"বিজনেস পোর্টফোলিওর ভেতরে নিজের অ্যাড অ্যাকাউন্ট খুলুন।",
+ warn:"অন্যের অ্যাড অ্যাকাউন্টে বা বুস্টিং সার্ভিসের মাধ্যমে বিজ্ঞাপন চালালে ডাটা ও অডিয়েন্স আপনার থাকে না।"},
+{n:6, en:"Payment System", bn:"পেমেন্ট সিস্টেম (বিজ্ঞাপনের পেমেন্ট)", tag:"both",
+ what:"বিজ্ঞাপনের টাকা দেওয়ার ইন্টারন্যাশনাল পেমেন্ট মাধ্যম।",
+ why:"পেমেন্ট ছাড়া বিজ্ঞাপন চলবে না।",
+ do:"বাংলাদেশি ব্যাংক কার্ডে ডলার রেটের সাথে ১৫% ভ্যাট যোগ হয়, খরচ বাড়ে। RedotPay বা ভার্চুয়াল কার্ডে সাশ্রয়ী ডলার রেটে প্রয়োজনমতো ডলার লোড করা যায়।",
+ warn:"কার্ড ও ব্যালেন্স ঠিক আছে কিনা বিজ্ঞাপন চালানোর আগেই দেখে নিন।"},
+{n:7, en:"Advertising Budget", bn:"অ্যাড বাজেট", tag:"both",
+ what:"মার্কেটিংয়ের জন্য কত টাকা বিনিয়োগ করবেন, তার পরিকল্পনা।",
+ why:"বাজেট ছাড়া বিজ্ঞাপন চালালে টাকা উড়ে যায়, ফলাফল বোঝা যায় না।",
+ do:"ছোট দৈনিক বাজেটে শুরু করুন। ফলাফল দেখে ধীরে বাড়ান। প্রতিদিন খরচ ও ফলাফল মিলিয়ে দেখুন।",
+ warn:"জেতার আগেই সব টাকা একসাথে ঢালবেন না।"},
+{n:8, en:"Domain", bn:"ডোমেইন", tag:"both",
+ what:"ওয়েবসাইটের ইন্টারনেট ঠিকানা, যেমন yourbrand.com।",
+ why:"এটা আপনার স্থায়ী ডিজিটাল পরিচয়, ব্র্যান্ডের বিশ্বাসযোগ্যতা বাড়ায়।",
+ do:"নিজের নামে ডোমেইন কিনুন এবং রিনিউয়ালের তারিখ মনে রাখুন।",
+ warn:"অন্যের নামে কিনলে মালিকানা তার হাতে থাকবে। মেয়াদ শেষ হলে ওয়েবসাইট বন্ধ হয়ে যাবে।"},
+{n:9, en:"Website", bn:"ওয়েবসাইট", tag:"sales",
+ what:"পণ্য বা সার্ভিস দেখানো ও অর্ডার নেওয়ার নিজস্ব অনলাইন প্ল্যাটফর্ম।",
+ why:"সোশ্যাল মিডিয়ার উপর পুরো নির্ভরতা কমে। কাস্টমারের তথ্য, অর্ডার ও ট্র্যাকিং এক জায়গায়।",
+ do:"ডোমেইন, হোস্টিং ও ওয়েবসাইটের অ্যাডমিন অ্যাক্সেস নিজের কাছে রাখুন। ডেভেলপারকে শুধু প্রয়োজনীয় অ্যাক্সেস দিন।",
+ warn:"লিডের জন্য ওয়েবসাইট ছাড়াও মেসেজ বা লিড ফর্ম দিয়ে শুরু করা যায়।"},
+{n:10, en:"Facebook Pixel / Meta Tracking", bn:"ফেসবুক পিক্সেল ও মেটা ট্র্যাকিং", tag:"both",
+ what:"ওয়েবসাইটে ভিজিটরের অ্যাক্টিভিটি দেখে মেটাকে জানানোর কোড (ব্রাউজার সাইড পিক্সেল, সঙ্গে সার্ভার সাইড কনভার্সন API)।",
+ why:"এই ডাটা ধরেই মেটা আপনার বিজ্ঞাপন সঠিক ক্রেতার কাছে পৌঁছায়, আর রিটার্গেটিং সম্ভব হয়।",
+ do:"পিক্সেল নিজের বিজনেস পোর্টফোলিওতে খুলে ওয়েবসাইটে বসান। অর্ডার বা লিড ইভেন্ট ঠিকমতো আসছে কিনা পরীক্ষা করুন। সম্ভব হলে সার্ভার সাইড ট্র্যাকিংও যোগ করুন।",
+ warn:"শুধু ব্রাউজার পিক্সেলে অ্যাড ব্লকার বা প্রাইভেসি সেটিংয়ে কিছু ডাটা হারিয়ে যায়।"},
+{n:11, en:"Pricing", bn:"প্রাইসিং", tag:"both",
+ what:"পণ্য বা সার্ভিসের সঠিক মূল্য নির্ধারণ।",
+ why:"দাম ঠিক না হলে সেলস হলেও ব্যবসা লাভে যায় না।",
+ do:"প্রোডাক্ট খরচ, মার্কেটিং খরচ, ডেলিভারি খরচ ও আপনার লাভ ধরে দাম ঠিক করুন।",
+ warn:"শুধু প্রতিযোগীর দেখাদেখি দাম কমাবেন না।"},
+{n:12, en:"Offer", bn:"অফার", tag:"both",
+ what:"কাস্টমারকে কেনার জন্য আকর্ষণীয় সুবিধা বা প্রস্তাব।",
+ why:"ভালো অফার কেনার সিদ্ধান্ত দ্রুত করায় এবং কনভার্সন বাড়ায়।",
+ do:"কাস্টমারের কাছে স্পষ্ট, সীমিত সময়ের ও সহজবোধ্য অফার তৈরি করুন এবং কনটেন্ট ও বিজ্ঞাপনে তুলে ধরুন।",
+ warn:"এমন অফার দেবেন না যাতে লাভ থাকে না।"},
+{n:13, en:"Content", bn:"কনটেন্ট", tag:"both",
+ what:"পণ্য, সার্ভিস ও ব্র্যান্ডের ছবি, ভিডিও, রিলস ও লেখা।",
+ why:"কনটেন্টই কাস্টমারকে বোঝায় আপনি কে, কী দিচ্ছেন, কেন বিশ্বাস করবে। এটাই বিক্রি ও লিডের ভাষা।",
+ do:"নিয়মিত কনটেন্ট দিন। পণ্যের আসল ছবি-ভিডিও ব্যবহার করুন।",
+ warn:"বেশি সুন্দর কিন্তু ফাঁপা কনটেন্টে কাস্টমার বিশ্বাস করে না।"},
+{n:14, en:"Content Types", bn:"কনটেন্টের ধরন", tag:"both",
+ what:"সমস্যা-সমাধান, কাস্টমার রিভিউ, প্রোডাক্ট ফিচার ও আকর্ষণীয় অফার — এই ৪ ধরনের কনটেন্ট সবচেয়ে জরুরি। এর সাথে আছে এডুকেশনাল, বেনিফিট, UGC, FAQ ও ব্র্যান্ড-ট্রাস্ট কনটেন্ট।",
+ why:"একই ধরনের কনটেন্ট বারবার দিলে মানুষ বিরক্ত হয়। ধরন বদলালে ক্রেতার প্রতিটি প্রশ্নের উত্তর দেওয়া যায়।",
+ do:"প্রতি সপ্তাহে কয়েকটি ধরন মিলিয়ে কনটেন্ট দিন: একটি সমস্যা-সমাধান, একটি রিভিউ, একটি ফিচার, একটি অফার।",
+ warn:"কাস্টমারের রিভিউ বা অভিজ্ঞতা বানিয়ে লিখবেন না। বাস্তবটাই কাজ করে।"},
+{n:15, en:"Marketing Funnel", bn:"মার্কেটিং ফানেল", tag:"both",
+ what:"অপরিচিত থেকে কাস্টমার, তারপর রিপিট কাস্টমার হওয়ার ধাপগুলো: ব্র্যান্ড চেনা → আগ্রহ → কেনা → আবার কেনা।",
+ why:"এক ধাপের জন্য একটাই বার্তা দিলে ফলাফল ভালো হয়। সবাইকে এক বিজ্ঞাপন দেখালে অপচয় বাড়ে।",
+ do:"নতুন মানুষের জন্য পরিচিতির বিজ্ঞাপন, আগ্রহীদের জন্য অফার, কাস্টমারদের জন্য ফলো-আপ।",
+ warn:"প্রথম দেখাতেই কিনতে বাধ্য করার চেষ্টা করবেন না।"},
+{n:16, en:"Retargeting", bn:"রিটার্গেটিং", tag:"both",
+ what:"যারা আপনার কনটেন্ট, পেজ বা ওয়েবসাইটে এসেছিল কিন্তু কেনেনি, তাদের আবার বিজ্ঞাপন দেখানো।",
+ why:"বেশিরভাগ মানুষ প্রথমবারেই কেনে না। ফিরে আসা ক্রেতাকে ধরতে পারাই আসল লাভ।",
+ do:"পিক্সেলের ডাটা থেকে অডিয়েন্স বানান এবং ওই অডিয়েন্সে আলাদা বিজ্ঞাপন দিন।",
+ warn:"নিজস্ব পিক্সেল ও অ্যাড অ্যাকাউন্ট ছাড়া এটা কাজ করে না। তাই অংশ ১-৩ আগে জরুরি।"},
+{n:17, en:"Cash on Delivery (COD)", bn:"ক্যাশ অন ডেলিভারি", tag:"sales",
+ what:"কাস্টমার পণ্য হাতে পেয়ে টাকা দেওয়ার ব্যবস্থা।",
+ why:"বাংলাদেশের অনলাইন বাজারে ক্রেতারা এটাকে বিশ্বাসযোগ্য মনে করে।",
+ do:"অর্ডার কনফার্মেশন, বাতিল ও রিটার্নের হিসাব আলাদা রাখুন।",
+ warn:"COD-তে ফেক অর্ডার, ক্যানসেল ও রিটার্ন হয়, এতে বিজ্ঞাপনের খরচ ও লাভ প্রভাবিত হয়।"},
+{n:18, en:"Courier / Delivery", bn:"কুরিয়ার ও ডেলিভারি", tag:"sales",
+ what:"কাস্টমারের কাছে পণ্য পৌঁছে দেওয়ার ব্যবস্থা।",
+ why:"দ্রুত ও নিরাপদ ডেলিভারি ক্রেতার আস্থা ও রিপিট সেলসের মূল চাবিকাঠি।",
+ do:"ডেলিভারি খরচ, ট্র্যাকিং ও রিটার্ন পারফরম্যান্স দেখে কুরিয়ার বাছুন।",
+ warn:"দেরি, ব্যর্থ ডেলিভারি ও অভিযোগ ব্র্যান্ডের সুনাম নষ্ট করে।"},
+{n:19, en:"Order Management", bn:"অর্ডার ম্যানেজমেন্ট", tag:"sales",
+ what:"প্রতিটি অর্ডারের অবস্থা ট্র্যাক করা: পেন্ডিং → কনফার্মড → শিপড → ডেলিভারড বা রিটার্নড।",
+ why:"অর্ডার মিস, ডুপ্লিকেট অর্ডার ও ভুল ঠিকানার সমস্যা কমে।",
+ do:"একটা সহজ শিট বা সফটওয়্যারে প্রতিটি অর্ডারের স্ট্যাটাস আপডেট রাখুন।",
+ warn:"মেসেঞ্জার বা খাতায় এলোমেলোভাবে অর্ডার রাখবেন না।"},
+{n:20, en:"Customer Database", bn:"কাস্টমার ডাটাবেজ", tag:"both",
+ what:"ক্রেতা বা লিডের নাম, ফোন, ঠিকানা ও অর্ডারের ইতিহাস।",
+ why:"একবারের ক্রেতাকে বারবার বিক্রি করা সবচেয়ে সস্তা বিক্রি। লিডের ক্ষেত্রে ফলো-আপ এখান থেকেই হয়।",
+ do:"ফরম্যাট ঠিক করে সব তথ্য এক জায়গায় রাখুন।",
+ warn:"ডাটা শুধু এজেন্সির কাছে থাকলে এজেন্সি বদলালে হারাবেন।"},
+{n:21, en:"Customer Service", bn:"কাস্টমার সার্ভিস", tag:"both",
+ what:"কাস্টমারের প্রশ্ন, অর্ডার ও অভিযোগ সামলানো।",
+ why:"ভালো সার্ভিস আস্থা, কনভার্সন ও রিপিট কেনা বাড়ায়। লিডের দ্রুত উত্তর না পেলে ক্রেতা অন্যত্র চলে যায়।",
+ do:"প্রশ্নের দ্রুত ও ভদ্র উত্তর দিন, অভিযোগের সমাধানকে অগ্রাধিকার দিন।",
+ warn:"খারাপ সার্ভিস নেগেটিভ রিভিউ ও ব্র্যান্ডের সুনাম নষ্ট করে।"},
+{n:22, en:"Return / Exchange Policy", bn:"রিটার্ন ও এক্সচেঞ্জ পলিসি", tag:"sales",
+ what:"ক্রেতা পণ্য ফেরত বা বদলাতে পারবে কিনা, আর কীভাবে, তার নিয়ম।",
+ why:"স্পষ্ট নিয়ম থাকলে ক্রেতা ভরসা পায়, বিতর্ক কমে।",
+ do:"নিয়ম সহজ ভাষায় লিখে ওয়েবসাইটে বা পেজে দেখিয়ে রাখুন।",
+ warn:"যা পালন করতে পারবেন না, তা প্রতিশ্রুতি দেবেন না।"},
+{n:23, en:"Refund Policy", bn:"রিফান্ড পলিসি", tag:"sales",
+ what:"কোন অবস্থায় ক্রেতাকে টাকা ফেরত দেওয়া হবে, তার নিয়ম।",
+ why:"রিফান্ড নিয়ম পরিষ্কার থাকলে অভিযোগ ও বিতর্ক সহজে মেটে।",
+ do:"রিফান্ডের শর্ত, সময় ও পদ্ধতি লিখে রাখুন এবং ক্রেতাকে জানান।",
+ warn:"রিফান্ডের টাকা আটকে রাখলে ব্র্যান্ডের সুনাম যায়।"},
+{n:24, en:"Business Accounting", bn:"বিজনেস অ্যাকাউন্টিং", tag:"both",
+ what:"ব্যবসার আয়, ব্যয়, খরচ ও লাভের হিসাব।",
+ why:"সেলস হলেই লাভ হয় না। হিসাব ছাড়া বোঝা যায় না কোনটা থেকে লাভ হচ্ছে।",
+ do:"পণ্য, বিজ্ঞাপন ও ডেলিভারি খরচ বাদ দিয়ে নিট লাভ হিসাব করুন।",
+ warn:"শুধু সেলসের অঙ্ক দেখে লাভ ধরবেন না।"},
+{n:25, en:"Business Data & Reporting", bn:"বিজনেস ডাটা ও রিপোর্টিং", tag:"both",
+ what:"সেলস, বিজ্ঞাপন ও কাস্টমারের পারফরম্যান্সের তথ্য সংগ্রহ ও বিশ্লেষণ।",
+ why:"ডাটা দেখে সিদ্ধান্ত নিলে কোন কনটেন্ট, প্রোডাক্ট বা ক্যাম্পেইন কাজ করছে তা জানা যায়।",
+ do:"সাপ্তাহিক বা মাসিক সহজ রিপোর্ট বানিয়ে ফলাফল দেখুন, এবং যা কাজ করে তা বাড়ান।",
+ warn:"অনুভূতির উপর ভর করে বাজেট বাড়াবেন না।"},
+{n:26, en:"Business Security", bn:"বিজনেস সিকিউরিটি", tag:"both",
+ what:"অ্যাকাউন্ট, পাসওয়ার্ড ও ডিজিটাল অ্যাসেটের নিরাপত্তা।",
+ why:"অ্যাকাউন্ট হ্যাক হলে বিজ্ঞাপন, ডাটা ও ব্যবসা সব বন্ধ হয়ে যেতে পারে।",
+ do:"টু-ফ্যাক্টর অথেনটিকেশন চালু করুন, সীমিত অ্যাক্সেস দিন, মালিকানার তথ্যের ব্যাকআপ রাখুন।",
+ warn:"একই পাসওয়ার্ড সব জায়গায় ব্যবহার করবেন না।"},
+{n:27, en:"Access Management", bn:"অ্যাক্সেস ম্যানেজমেন্ট", tag:"both",
+ what:"কে কোন অ্যাসেটে কতটুকু অ্যাক্সেস পাবে, তার নিয়ন্ত্রণ।",
+ why:"দরকারের বেশি অ্যাক্সেস দিলে ভুল বা অপব্যবহারের ঝুঁকি বাড়ে।",
+ do:"কাজ অনুযায়ী সীমিত অ্যাক্সেস দিন। কাজ শেষে অ্যাক্সেস তুলে নিন।",
+ warn:"সবাইকে ফুল অ্যাডমিন দেবেন না।"},
+{n:28, en:"Agency Access", bn:"এজেন্সি অ্যাক্সেস", tag:"both",
+ what:"ডিজিটাল মার্কেটিং এজেন্সিকে আপনার অ্যাসেটে কাজের জন্য দেওয়া অ্যাক্সেস।",
+ why:"সঠিক অ্যাক্সেসে এজেন্সি কাজ করতে পারে, মালিকানা আপনারই থাকে।",
+ do:"এজেন্সি যা করবে সেই অনুযায়ী অ্যাক্সেস দিন, মালিকানা নয়। কাজ শেষে অ্যাক্সেস সরিয়ে নিন।",
+ warn:"এজেন্সির অ্যাকাউন্টে আপনার ব্যবসার অ্যাসেট খোলাবেন না।"}
+];
+
+const LS_GOAL = "gpb01-goal";
+const LS_DONE = "gpb01-done";
+const LS_NAME = "gpb01_name";
+const LS_PHONE = "gpb01_phone";
+let identity = { name: localStorage.getItem(LS_NAME) || "", phone: localStorage.getItem(LS_PHONE) || "" };
+const hasIdentity = () => identity.name.trim() !== "" && identity.phone.trim() !== "";
+const bnNum = n => String(n).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
+
+let goal = localStorage.getItem(LS_GOAL) || "both";
+let done = new Set(JSON.parse(localStorage.getItem(LS_DONE) || "[]"));
+
+const visibleSteps = () => goal === "lead" ? STEPS.filter(s => s.tag === "both") : STEPS;
+const byNum = n => STEPS.find(s => s.n === n);
+
+function renderJourney(){
+  document.getElementById("journeyGrid").innerHTML = PARTS.map((p,i)=>{
+    const total = goal === "lead" ? p.steps.filter(n=>byNum(n).tag==="both").length : p.steps.length;
+    return `<a class="journey-card" href="#part-${i+1}">
+      <div class="num">অংশ ${bnNum(i+1)}</div>
+      <div class="pt">${p.title}</div>
+      <div class="cnt">${p.en} · ${bnNum(total)}টি ধাপ</div>
+    </a>`;
+  }).join("");
+}
+
+function renderParts(){
+  const el = document.getElementById("parts");
+  el.innerHTML = PARTS.map((p,i)=>{
+    const vis = p.steps.filter(n => goal !== "lead" || byNum(n).tag === "both");
+    if(!vis.length) return "";
+    const cards = vis.map(n=>{
+      const s = byNum(n), isDone = done.has(n);
+      return `<article class="step${isDone?" done":""}" id="step-${n}">
+        <div class="step-head">
+          <div class="step-num">${n}</div>
+          <div class="step-titles">
+            <h3>${s.bn}</h3>
+            <div class="en">${s.en}</div>
+            <span class="tag${s.tag==="sales"?" sales-only":""}">${s.tag==="sales"?"শুধু সেলস":"সেলস + লিড"}</span>
+          </div>
+        </div>
+        <div class="step-body">
+          <div class="sec"><span class="lbl">এটা কী:</span>${s.what}</div>
+          <div class="sec"><span class="lbl">কেন জরুরি:</span>${s.why}</div>
+          <div class="sec"><span class="lbl">কী করবেন:</span>${s.do}</div>
+        </div>
+        <div class="warn">⚠ ${s.warn}</div>
+        <div class="check-row">
+          <label class="check-label">
+            <input type="checkbox" data-step="${n}" ${isDone?"checked":""} ${hasIdentity()?"":"disabled"}>
+            আমি এই ধাপ সম্পন্ন করেছি
+          </label>
+        </div>
+      </article>`;
+    }).join("");
+    return `<section class="part" id="part-${i+1}">
+      <div class="part-head">
+        <h2>অংশ ${bnNum(i+1)}: ${p.title}</h2>
+        <span class="part-sub">${p.en}</span>
+        <span class="part-count" data-part-count="${i}"></span>
+      </div>
+      <div class="part-bar"><div class="part-fill" data-part-fill="${i}"></div></div>
+      ${cards}
+    </section>`;
+  }).join("");
+
+  el.querySelectorAll('input[type="checkbox"][data-step]').forEach(cb=>{
+    cb.addEventListener("change", ()=>{
+      const n = +cb.dataset.step;
+      if(cb.checked) done.add(n); else done.delete(n);
+      localStorage.setItem(LS_DONE, JSON.stringify([...done]));
+      cb.closest(".step").classList.toggle("done", cb.checked);
+      updateProgress();
+      scheduleSync();
+    });
+  });
+}
+
+function updateProgress(){
+  const vis = visibleSteps();
+  const total = vis.length;
+  const count = vis.filter(s => done.has(s.n)).length;
+  const pct = total ? Math.round(count/total*100) : 0;
+  document.getElementById("progressText").innerHTML = `<span>${bnNum(count)}</span> / ${bnNum(total)} সম্পন্ন (${bnNum(pct)}%)`;
+  document.getElementById("progressFill").style.width = pct + "%";
+  let msg;
+  if(pct === 0) msg = "শুরু করুন — প্রথম ধাপে টিক দিন।";
+  else if(pct < 25) msg = "ভালো শুরু! এভাবেই এগিয়ে যান।";
+  else if(pct < 50) msg = "দারুণ এগোচ্ছেন — ভিত্তি প্রায় তৈরি।";
+  else if(pct < 75) msg = "অর্ধেকের বেশি শেষ! আর একটু বাকি।";
+  else if(pct < 100) msg = "প্রায় শেষ — শেষ ধাপগুলো শেষ করুন।";
+  else msg = "অভিনন্দন — আপনি 0 থেকে 1-এ পৌঁছে গেছেন!";
+  document.getElementById("progressMsg").textContent = msg;
+  document.getElementById("completeBanner").classList.toggle("show", pct === 100 && total > 0);
+
+  PARTS.forEach((p,i)=>{
+    const visSteps = p.steps.filter(n => goal !== "lead" || byNum(n).tag === "both");
+    const c = visSteps.filter(n => done.has(n)).length;
+    const cntEl = document.querySelector(`[data-part-count="${i}"]`);
+    const fillEl = document.querySelector(`[data-part-fill="${i}"]`);
+    if(cntEl) cntEl.textContent = `${bnNum(c)}/${bnNum(visSteps.length)} সম্পন্ন`;
+    if(fillEl) fillEl.style.width = (visSteps.length ? Math.round(c/visSteps.length*100) : 0) + "%";
+  });
+}
+
+function setGoal(g){
+  goal = g;
+  localStorage.setItem(LS_GOAL, g);
+  document.querySelectorAll(".goal-btn").forEach(b=>b.classList.toggle("active", b.dataset.goal === g));
+  renderJourney();
+  renderParts();
+  updateProgress();
+  scheduleSync();
+}
+
+document.querySelectorAll(".goal-btn").forEach(b=>{
+  b.addEventListener("click", ()=>setGoal(b.dataset.goal));
+});
+
+document.getElementById("resetBtn").addEventListener("click", ()=>{
+  // Two-tap reset instead of confirm(): native confirm dialogs are
+  // suppressed in some in-app browsers, which made reset look broken.
+  const btn = document.getElementById("resetBtn");
+  if(!btn.dataset.armed){
+    btn.dataset.armed = "1";
+    btn.textContent = "নিশ্চিত করতে আবার চাপুন";
+    setTimeout(()=>{ delete btn.dataset.armed; btn.textContent = "অগ্রগতি রিসেট করুন"; }, 4000);
+    return;
+  }
+  delete btn.dataset.armed;
+  btn.textContent = "অগ্রগতি রিসেট করুন";
+  done.clear();
+  localStorage.setItem(LS_DONE, "[]");
+  renderParts();
+  updateProgress();
+  scheduleSync();
+});
+
+document.getElementById("copyBtn").addEventListener("click", async ()=>{
+  const vis = visibleSteps();
+  const count = vis.filter(s => done.has(s.n)).length;
+  const pct = Math.round(count/vis.length*100);
+  const text = `আমার অগ্রগতি: ${count}/${vis.length} ধাপ সম্পন্ন (${pct}%) — অনলাইন বিজনেস জার্নি 0 to 1, GrowthPoint BD`;
+  try{
+    await navigator.clipboard.writeText(text);
+    const btn = document.getElementById("copyBtn");
+    btn.textContent = "কপি হয়েছে ✓";
+    setTimeout(()=>btn.textContent = "অগ্রগতি কপি করুন", 2000);
+  }catch(e){
+    const ta = document.createElement("textarea");
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    document.execCommand("copy"); ta.remove();
+    alert("অগ্রগতি কপি হয়েছে:\n" + text);
+  }
+});
+
+// Identity
+function renderIdentity(){
+  const saved = hasIdentity();
+  document.getElementById("identityForm").style.display = saved ? "none" : "flex";
+  document.getElementById("identitySaved").style.display = saved ? "flex" : "none";
+  document.getElementById("identityHint").style.display = saved ? "none" : "block";
+  if(saved) document.getElementById("identityWho").textContent = "\u2713 " + identity.name + " \u00b7 " + identity.phone;
+}
+
+document.getElementById("saveIdentityBtn").addEventListener("click", ()=>{
+  const name = document.getElementById("nameInput").value.trim();
+  const phone = document.getElementById("phoneInput").value.trim();
+  if(!name){ alert("অনুগ্রহ করে আপনার ব্যবসার নাম দিন।"); return; }
+  if(phone.replace(/\D/g,"").length < 10){ alert("\u0985\u09a8\u09c1\u0997\u09cd\u09b9\u09be \u0995\u09b0\u09c7 \u09b8\u09cb\u09ac\u09be\u0987\u09b2 \u09a8\u09ae\u09ac\u09b0 \u09a6\u09bf\u09a8\u0964"); return; }
+  identity = {name, phone};
+  localStorage.setItem(LS_NAME, name);
+  localStorage.setItem(LS_PHONE, phone);
+  renderIdentity();
+  renderParts();
+  updateProgress();
+  scheduleSync();
+});
+
+document.getElementById("editIdentityBtn").addEventListener("click", ()=>{
+  document.getElementById("nameInput").value = identity.name;
+  document.getElementById("phoneInput").value = identity.phone;
+  document.getElementById("identityForm").style.display = "flex";
+  document.getElementById("identitySaved").style.display = "none";
+  document.getElementById("identityHint").style.display = "block";
+});
+
+// Sync to GrowthPoint BD (via Worker /api/progress -> Google Form -> private Sheet)
+let syncTimer = null;
+let syncFailed = false;
+function dhakaISO(){
+  const parts = new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Dhaka",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).formatToParts(new Date());
+  const g = {}; parts.forEach(p=>g[p.type]=p.value);
+  return g.year + "-" + g.month + "-" + g.day + "T" + g.hour + ":" + g.minute + ":" + g.second + "+06:00";
+}
+function setSyncStatus(text, cls){
+  const el = document.getElementById("syncStatus");
+  el.textContent = text;
+  el.className = "sync-status" + (cls ? " " + cls : "");
+}
+function scheduleSync(){
+  if(!hasIdentity()) return;
+  clearTimeout(syncTimer);
+  setSyncStatus("\u09b8\u0982\u09b0\u0995\u09cd\u09b7\u09a3 \u09b9\u099a\u099b\u09c7\u2026", "");
+  syncTimer = setTimeout(sendProgress, 1500);
+}
+async function sendProgress(){
+  if(!hasIdentity()) return;
+  const vis = visibleSteps();
+  const doneList = vis.filter(s=>done.has(s.n)).map(s=>s.n).sort((a,b)=>a-b);
+  const total = vis.length;
+  const pct = total ? Math.round(doneList.length/total*100) : 0;
+  const goalLabel = goal === "sales" ? "Sales" : goal === "lead" ? "Lead" : "Both";
+  try{
+    const res = await fetch("/api/progress", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({name: identity.name, phone: identity.phone, goal: goalLabel, done: doneList, total: total, percent: pct, updated_at: dhakaISO()})});
+    if(!res.ok) throw new Error("HTTP " + res.status);
+    const data = await res.json().catch(()=>({}));
+    if(data && data.ok === false) throw new Error("server");
+    syncFailed = false;
+    setSyncStatus("\u09b8\u0982\u09b0\u0995\u09cd\u09b7\u09bf\u09a4 \u2713", "ok");
+  }catch(e){
+    syncFailed = true;
+    setSyncStatus("\u09aa\u09b0\u09c7 \u0986\u09ac\u09be\u09b0 \u099a\u09c7\u09b7\u09cd\u099f\u09be \u09b9\u09ac\u09c7", "err");
+  }
+}
+
+// Init
+(function(){var h=document.querySelector(".logo"),f=document.querySelector(".f-logo");if(h&&f&&h.src)f.src=h.src;})();
+document.getElementById("nameInput").value = identity.name;
+document.getElementById("phoneInput").value = identity.phone;
+renderIdentity();
+document.querySelectorAll(".goal-btn").forEach(b=>b.classList.toggle("active", b.dataset.goal === goal));
+renderJourney();
+renderParts();
+updateProgress();
+</script>
+</body>
+</html>

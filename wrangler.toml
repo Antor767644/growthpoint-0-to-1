@@ -1,0 +1,11 @@
+# GrowthPoint BD — অনলাইন বিজনেস জার্নি 0 to 1 (ইন্টার‌্যাক্টিভ চেকলিস্ট অ্যাপ)
+# Cloudflare Worker (no static assets, no D1, no KV). The Worker serves
+# index.html itself (embedded in worker.js) and forwards progress to the
+# private Google Form via POST /api/progress.
+# Deploy:  python3 tools/build.py   (regenerates worker.js from index.html)
+#          then PUT the worker via the Cloudflare connector -- see README.md.
+#          (Wrangler CLI login is not used for this deploy.)
+
+name = "growthpoint-0-to-1"
+main = "worker.js"
+compatibility_date = "2026-12-01"
