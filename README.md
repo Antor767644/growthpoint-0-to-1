@@ -18,7 +18,8 @@
 - প্রতিটি ধাপে: বাংলা শিরোনাম + ইংরেজি শিরোনাম, ট্যাগ (সেলস + লিড / শুধু সেলস),
   এটা কী / কেন জরুরি / কী করবেন, এবং ⚠ সতর্কতা বক্স।
 - **পরিচয়:** প্রথমে নাম ও মোবাইল নম্বর দিতে হয় (ব্রাউজারে সংরক্ষিত থাকে)।
-  পরিচয় না দিলে চেকবক্স বন্ধ থাকে।
+  পরিচয় না দিলে চেকবক্স বন্ধ থাকে। **একবার try-এর নিয়ম:** একটি ব্যবসার নাম
+  ও নম্বর দিয়ে মাত্র একবার try করা যায় — নিচে দেখুন।
 - **লক্ষ্য বাছাই:** সেলস চাই / লিড চাই / দুটোই। লিড মোডে শুধু সেলসের ৬টি ধাপ
   (৯, ১৭, ১৮, ১৯, ২২, ২৩) লুকিয়ে যায় — মোট ২২ ধাপ, প্রগ্রেস সেই অনুযায়ী বদলায়।
 - **প্রগ্রেস:** উপরে স্টিকি প্রগ্রেস বার (X / ২৮ বা /২২, শতাংশ, উৎসাহমূলক বার্তা),
@@ -26,9 +27,49 @@
 - **টিক সংরক্ষণ:** প্রতিটি ধাপের "আমি এই ধাপ সম্পন্ন করেছি" চেকবক্স — টিক দিলে কার্ড
   সবুজ হয়, সব প্রগ্রেস বার সাথে সাথে আপডেট হয়। সাথে সিঙ্ক স্ট্যাটাস দেখায়
   (সংরক্ষণ হচ্ছে… / সংরক্ষিত ✓ / পরে আবার চেষ্টা হবে)।
-- **বোতাম:** "অগ্রগতি কপি করুন" (বাংলা সারাংশ ক্লিপবোর্ডে) ও "অগ্রগতি রিসেট করুন" (কনফার্ম সহ)।
+- **বোতাম:** শুধু "অগ্রগতি কপি করুন" (বাংলা সারাংশ ক্লিপবোর্ডে)। পরিচয়
+  পরিবর্তন ও অগ্রগতি রিসেট বোতাম নেই — একবার try-এর নিয়মের কারণে (নিচে দেখুন)।
 - **ব্র্যান্ডিং:** GrowthPoint BD লাল (#E30613) ও সাদা, প্রিমিয়াম মিনিমাল ডিজাইন,
   অফিসিয়াল লোগো, Noto Sans Bengali + Inter ফন্ট। সম্পূর্ণ মোবাইল রেসপন্সিভ।
+
+## একবার try-এর নিয়ম (2026-12-03, সার্ভার-সাইড)
+
+একজন কাস্টমার একটি ব্যবসার নাম + মোবাইল নম্বর দিয়ে **মাত্র একবার** try করতে
+পারে — অন্য ব্রাউজার বা ডিভাইস থেকেও না। localStorage নয়, সার্ভার-সাইড
+রেজিস্ট্রি এই নিয়ম ধরে রাখে।
+
+- **রেজিস্ট্রি:** Cloudflare D1 ডাটাবেজ `growthpoint-0-to-1`
+  (database_id `73a1b35c-6006-45aa-b868-722975253417`), টেবিল `registrations`
+  (`business_norm`, `phone_norm`, `business`, `phone`, `first_seen`;
+  প্রাইমারি কী `(business_norm, phone_norm)`)।
+- **এন্ডপয়েন্ট:** Worker-এ `POST /api/register` — `{business, phone}` নেয়।
+  নাম/নম্বর খালি হলে 400। নরমালাইজ করে (নিচে) D1-এ খোঁজে: আগে থাকলে
+  `{"ok":false,"error":"already_registered"}` ফেরত দেয়, না থাকলে INSERT করে
+  `{"ok":true}` দেয়।
+- **নরমালাইজেশন:** ব্যবসার নাম — trim, lowercase, একাধিক space একটায়;
+  ফোন — সব non-digit বাদ, শুরুর `880` বাদ, শুরুর `0` বাদ, শেষ ১০ ডিজিট।
+  তাই `Test Business Once` + `01966666666` আর `  test business once ` +
+  `+8801966666666` একই জোড়া হিসেবে ধরা পড়ে।
+- **অ্যাপের আচরণ:** সংরক্ষণ চাপলে প্রথমে "যাচাই হচ্ছে…" দেখিয়ে
+  `/api/register` কল হয়। আগেই try করা থাকলে লাল লেখায় দেখায় — "এই ব্যবসার
+  নাম ও নম্বর দিয়ে আগেই একবার try করা হয়েছে।" — পরিচয় সংরক্ষিত হয় না,
+  চেকবক্স বন্ধই থাকে। নেটওয়ার্ক/সার্ভার সমস্যায় "যাচাই করা যায়নি, আবার
+  চেষ্টা করুন।" দেখায়, পরিচয় সংরক্ষিত হয় না। সফল হলে আগের মতো
+  localStorage-এ সংরক্ষিত হয়।
+- **যা সরানো হয়েছে (কেন):** "পরিবর্তন করুন" (পরিচয় বদল) ও "অগ্রগতি রিসেট
+  করুন" বোতাম দুটোই সরানো হয়েছে — দুটোই দ্বিতীয় try-এর পথ খুলে দিত। সংরক্ষিত
+  পরিচয়ের নিচে এখন লেখা থাকে: "তথ্য ভুল হলে GrowthPoint BD-র সাথে যোগাযোগ
+  করুন।" আর পরিচয়ের হিন্ট: "একটি ব্যবসার নাম ও নম্বর দিয়ে মাত্র একবার try
+  করা যায়।"
+- **যা আগের মতোই আছে:** একই সংরক্ষিত পরিচয় দিয়ে ফিরে এসে নিজের একটাই
+  রানে টিক দেওয়া/তোলা যায়; প্রতিটি টিক/আনটিক `/api/progress`-এ যায়।
+- **ডেপ্লয়:** D1 বাইন্ডিং ছাড়া Worker ডেপ্লয় করলে `/api/register` 500 দেবে।
+  `tools/deploy.py` PUT metadata-তে `{type:"d1", name:"DB", id:"73a1b35c-6006-45aa-b868-722975253417"}`
+  বাইন্ডিং পাঠায়; `wrangler.toml`-এও একই `[[d1_databases]]` বাইন্ডিং আছে।
+- **যাচাই (2026-12-03, লাইভ):** প্রথম register `{"ok":true}`; একই জোড়া
+  আবার `{"ok":false,"error":"already_registered"}`; case/space/`+880` ভিন্ন
+  রূপও `already_registered`; ভিন্ন জোড়া `{"ok":true}`; `/api/progress`
+  এখনো `{"ok":true}`।
 
 ## অগ্রগতি কোথায় যায়? (প্রাইভেট সংগ্রহ)
 
@@ -58,7 +99,7 @@
 | `worker.js` | **ডেপ্লয় হয় এটা।** Worker: অ্যাপ সার্ভ করে + `/api/progress` ফরওয়ার্ড করে। Generated — সরাসরি এডিট করবেন না |
 | `tools/build.py` | `index.html` থেকে `worker.js` রিজেনারেট করে (HTML JSON string হিসেবে এমবেড করে) |
 | `logo.png` / `logo-small.png` | GrowthPoint BD লোগো (আসল ও ছোট সংস্করণ; অ্যাপে base64-এমবেডেড) |
-| `wrangler.toml` | Worker নাম `growthpoint-0-to-1`, main `worker.js` |
+| `wrangler.toml` | Worker নাম `growthpoint-0-to-1`, main `worker.js`, D1 বাইন্ডিং `DB` (`growthpoint-0-to-1`) |
 | `README.md` | এই ফাইল |
 
 ## অ্যাপ বদলালে
@@ -85,7 +126,7 @@ execute_code = (
   "async () => {\n"
   "  const code = " + json.dumps(code, ensure_ascii=False) + ";\n"
   "  const form = new FormData();\n"
-  "  form.append('metadata', new Blob([JSON.stringify({main_module: 'worker.js'})], {type: 'application/json'}));\n"
+  "  form.append('metadata', new Blob([JSON.stringify({main_module: 'worker.js', bindings: [{type: 'd1', name: 'DB', id: '73a1b35c-6006-45aa-b868-722975253417'}]})], {type: 'application/json'}));\n"
   "  form.append('worker.js', new Blob([code], {type: 'application/javascript+module'}), 'worker.js');\n"
   "  const res = await cloudflare.request({method: 'PUT', path: `/accounts/${accountId}/workers/scripts/growthpoint-0-to-1`, body: form});\n"
   "  return {success: res.success, id: res.result && res.result.id, errors: res.errors};\n"
@@ -120,5 +161,7 @@ question ids records timestamp-only blank responses. The Worker also fetches
 the form page fresh on every submission to get the current fbzx token
 (it rotates per page load) and posts fvv=1, draftResponse=[], pageHistory=0,
 submissionTimestamp=-1. Verified live: a POST to /api/progress appears in
-the Sheet with every field filled. Test rows were deleted afterwards, so
-the Sheet starts clean with only the header row.
+the Sheet with every field filled. (Note 2026-12-03: the Sheet is no longer
+header-only — it holds real customer rows, e.g. অর্গ্যানিক শুঁটকি ঘর from
+2026-12-03 morning, plus 4 old "Test" rows from 2026-12-02 14:06 that were
+never cleaned. Do not delete customer rows when cleaning test rows.)

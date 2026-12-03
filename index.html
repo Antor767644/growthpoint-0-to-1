@@ -223,9 +223,9 @@ footer .free-note{margin-top:18px;border-top:1px solid #333;padding-top:16px;fon
     </div>
     <div class="identity-saved" id="identitySaved">
       <span class="who" id="identityWho"></span>
-      <button class="btn" id="editIdentityBtn" type="button">পরিবর্তন করুন</button>
+      <span class="identity-note" style="width:100%">তথ্য ভুল হলে GrowthPoint BD-র সাথে যোগাযোগ করুন।</span>
     </div>
-    <div class="identity-hint" id="identityHint">প্রথমে আপনার ব্যবসার নাম ও মোবাইল নম্বর দিন — তাহলেই ধাপগুলোতে টিক দিতে পারবেন।</div>
+    <div class="identity-hint" id="identityHint">একটি ব্যবসার নাম ও নম্বর দিয়ে মাত্র একবার try করা যায়।</div>
     <p class="identity-note">আপনার ব্যবসার নাম, নম্বর ও অগ্রগতি শুধু GrowthPoint BD দেখতে পারবে।</p>
   </section>
 
@@ -241,7 +241,6 @@ footer .free-note{margin-top:18px;border-top:1px solid #333;padding-top:16px;fon
       <div class="sync-status" id="syncStatus"></div>
       <div class="progress-actions">
         <button class="btn primary" id="copyBtn">অগ্রগতি কপি করুন</button>
-        <button class="btn" id="resetBtn">অগ্রগতি রিসেট করুন</button>
       </div>
     </div>
   </div>
@@ -540,25 +539,6 @@ document.querySelectorAll(".goal-btn").forEach(b=>{
   b.addEventListener("click", ()=>setGoal(b.dataset.goal));
 });
 
-document.getElementById("resetBtn").addEventListener("click", ()=>{
-  // Two-tap reset instead of confirm(): native confirm dialogs are
-  // suppressed in some in-app browsers, which made reset look broken.
-  const btn = document.getElementById("resetBtn");
-  if(!btn.dataset.armed){
-    btn.dataset.armed = "1";
-    btn.textContent = "নিশ্চিত করতে আবার চাপুন";
-    setTimeout(()=>{ delete btn.dataset.armed; btn.textContent = "অগ্রগতি রিসেট করুন"; }, 4000);
-    return;
-  }
-  delete btn.dataset.armed;
-  btn.textContent = "অগ্রগতি রিসেট করুন";
-  done.clear();
-  localStorage.setItem(LS_DONE, "[]");
-  renderParts();
-  updateProgress();
-  scheduleSync();
-});
-
 document.getElementById("copyBtn").addEventListener("click", async ()=>{
   const vis = visibleSteps();
   const count = vis.filter(s => done.has(s.n)).length;
@@ -586,26 +566,50 @@ function renderIdentity(){
   if(saved) document.getElementById("identityWho").textContent = "\u2713 " + identity.name + " \u00b7 " + identity.phone;
 }
 
-document.getElementById("saveIdentityBtn").addEventListener("click", ()=>{
+document.getElementById("saveIdentityBtn").addEventListener("click", async ()=>{
   const name = document.getElementById("nameInput").value.trim();
   const phone = document.getElementById("phoneInput").value.trim();
-  if(!name){ alert("অনুগ্রহ করে আপনার ব্যবসার নাম দিন।"); return; }
-  if(phone.replace(/\D/g,"").length < 10){ alert("\u0985\u09a8\u09c1\u0997\u09cd\u09b9\u09be \u0995\u09b0\u09c7 \u09b8\u09cb\u09ac\u09be\u0987\u09b2 \u09a8\u09ae\u09ac\u09b0 \u09a6\u09bf\u09a8\u0964"); return; }
-  identity = {name, phone};
-  localStorage.setItem(LS_NAME, name);
-  localStorage.setItem(LS_PHONE, phone);
-  renderIdentity();
-  renderParts();
-  updateProgress();
-  scheduleSync();
-});
-
-document.getElementById("editIdentityBtn").addEventListener("click", ()=>{
-  document.getElementById("nameInput").value = identity.name;
-  document.getElementById("phoneInput").value = identity.phone;
-  document.getElementById("identityForm").style.display = "flex";
-  document.getElementById("identitySaved").style.display = "none";
-  document.getElementById("identityHint").style.display = "block";
+  if(!name){ alert("\u0985\u09a8\u09c1\u0997\u09cd\u09b9\u09be \u0995\u09b0\u09c7 \u0986\u09aa\u09a8\u09be\u09b0 \u09ac\u09cd\u09af\u09ac\u09b8\u09be\u09b0 \u09a8\u09be\u09ae \u09a6\u09bf\u09a8\u0964"); return; }
+  if(phone.replace(/\D/g,"").length < 10){ alert("\u0985\u09a8\u09c1\u0997\u09cd\u09b9\u09be \u0995\u09b0\u09c7 \u09ae\u09cb\u09ac\u09be\u0987\u09b2 \u09a8\u09ae\u09ac\u09b0 \u09a6\u09bf\u09a8\u0964"); return; }
+  // One-try rule: this business name + phone pair may register only once.
+  // The check is server-side (POST /api/register -> D1 registry), so it
+  // holds even from another browser or device.
+  const hint = document.getElementById("identityHint");
+  const btn = document.getElementById("saveIdentityBtn");
+  btn.disabled = true;
+  hint.style.display = "block";
+  hint.style.color = "";
+  hint.style.background = "";
+  hint.style.borderColor = "";
+  hint.textContent = "\u09af\u09be\u099a\u09be\u0987 \u09b9\u099a\u09cd\u099b\u09c7\u2026";
+  try{
+    const res = await fetch("/api/register", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({business: name, phone: phone})});
+    const data = await res.json().catch(()=>({}));
+    if(data && data.error === "already_registered"){
+      hint.style.color = "#c0392b";
+      hint.style.background = "#fde8e8";
+      hint.style.borderColor = "#f5b0b0";
+      hint.textContent = "\u098f\u0987 \u09ac\u09cd\u09af\u09ac\u09b8\u09be\u09b0 \u09a8\u09be\u09ae \u0993 \u09a8\u09ae\u09ac\u09b0 \u09a6\u09bf\u09df\u09c7 \u0986\u0997\u09c7\u0987 \u098f\u0995\u09ac\u09be\u09b0 try \u0995\u09b0\u09be \u09b9\u09df\u09c7\u099b\u09c7\u0964";
+      btn.disabled = false;
+      return;
+    }
+    if(!res.ok || !data || data.ok !== true) throw new Error("register failed");
+    identity = {name, phone};
+    localStorage.setItem(LS_NAME, name);
+    localStorage.setItem(LS_PHONE, phone);
+    hint.textContent = "\u098f\u0995\u099f\u09bf \u09ac\u09cd\u09af\u09ac\u09b8\u09be\u09b0 \u09a8\u09be\u09ae \u0993 \u09a8\u09ae\u09ac\u09b0 \u09a6\u09bf\u09df\u09c7 \u09ae\u09be\u09a4\u09cd\u09b0 \u098f\u0995\u09ac\u09be\u09b0 try \u0995\u09b0\u09be \u09af\u09be\u09df\u0964";
+    renderIdentity();
+    renderParts();
+    updateProgress();
+    scheduleSync();
+  }catch(e){
+    hint.style.color = "#c0392b";
+    hint.style.background = "#fde8e8";
+    hint.style.borderColor = "#f5b0b0";
+    hint.textContent = "\u09af\u09be\u099a\u09be\u0987 \u0995\u09b0\u09be \u09af\u09be\u09df\u09a8\u09bf, \u0986\u09ac\u09be\u09b0 \u099a\u09c7\u09b7\u09cd\u099f\u09be \u0995\u09b0\u09c1\u09a8\u0964";
+  }finally{
+    btn.disabled = false;
+  }
 });
 
 // Sync to GrowthPoint BD (via Worker /api/progress -> Google Form -> private Sheet)

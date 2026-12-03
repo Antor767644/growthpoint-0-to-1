@@ -11,7 +11,7 @@ execute_code = (
     "async () => {\n"
     "  const code = " + json.dumps(code, ensure_ascii=False) + ";\n"
     "  const form = new FormData();\n"
-    "  form.append('metadata', new Blob([JSON.stringify({main_module: 'worker.js'})], {type: 'application/json'}));\n"
+    "  form.append('metadata', new Blob([JSON.stringify({main_module: 'worker.js', bindings: [{type: 'd1', name: 'DB', id: '73a1b35c-6006-45aa-b868-722975253417'}]})], {type: 'application/json'}));\n"
     "  form.append('worker.js', new Blob([code], {type: 'application/javascript+module'}), 'worker.js');\n"
     "  const res = await cloudflare.request({method: 'PUT', path: `/accounts/${accountId}/workers/scripts/growthpoint-0-to-1`, body: form});\n"
     "  return {success: res.success, id: res.result && res.result.id, errors: res.errors};\n"
